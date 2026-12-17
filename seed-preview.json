@@ -1,0 +1,102 @@
+[
+  {
+    "id": "mbq-0001",
+    "module_id": 1,
+    "category": "multiple_choice",
+    "difficulty": "Beginner",
+    "prompt": "What is the estimated global cybersecurity workforce gap cited in the ISC2 2024 Cybersecurity Workforce Study?",
+    "context": "",
+    "options": [
+      "4.76 million",
+      "3.50 million",
+      "2.15 million",
+      "6.20 million"
+    ],
+    "correct_answers": [
+      0
+    ],
+    "selection": "single",
+    "explanation": "",
+    "reference": "Master Bank Q001 · Part 1 MCQ"
+  },
+  {
+    "id": "mbq-0002",
+    "module_id": 1,
+    "category": "multiple_choice",
+    "difficulty": "Beginner",
+    "prompt": "According to the IBM Cost of a Data Breach Report 2026 cited in the course, what is the average global cost of a data breach?",
+    "context": "",
+    "options": [
+      "$4.99 million",
+      "$3.20 million",
+      "$6.45 million",
+      "$2.88 million"
+    ],
+    "correct_answers": [
+      0
+    ],
+    "selection": "single",
+    "explanation": "",
+    "reference": "Master Bank Q002 · Part 1 MCQ"
+  },
+  {
+    "id": "mbq-0003",
+    "module_id": 1,
+    "category": "multiple_choice",
+    "difficulty": "Beginner",
+    "prompt": "What percentage of data breaches involve the human element (such as phishing, misused credentials, or error) per Verizon DBIR 2026?",
+    "context": "",
+    "options": [
+      "62%",
+      "48%",
+      "75%",
+      "31%"
+    ],
+    "correct_answers": [
+      0
+    ],
+    "selection": "single",
+    "explanation": "",
+    "reference": "Master Bank Q003 · Part 1 MCQ"
+  },
+  {
+    "id": "mbq-0004",
+    "module_id": 1,
+    "category": "multiple_choice",
+    "difficulty": "Beginner",
+    "prompt": "Which framework adds a sixth function called 'Govern' that sets strategy behind Identify, Protect, Detect, Respond, and Recover?",
+    "context": "",
+    "options": [
+      "NIST CSF 2.0",
+      "ISO/IEC 27001:2022",
+      "CIS Controls v8",
+      "ISO 22301"
+    ],
+    "correct_answers": [
+      0
+    ],
+    "selection": "single",
+    "explanation": "",
+    "reference": "Master Bank Q004 · Part 1 MCQ"
+  },
+  {
+    "id": "mbq-0005",
+    "module_id": 1,
+    "category": "multiple_choice",
+    "difficulty": "Beginner",
+    "prompt": "How many Annex A reference controls are included in ISO/IEC 27001:2022?",
+    "context": "",
+    "options": [
+      "93",
+      "114",
+      "18",
+      "50"
+    ],
+    "correct_answers": [
+      0
+    ],
+    "selection": "single",
+    "explanation": "",
+    "reference": "Master Bank Q005 · Part 1 MCQ"
+  }
+]

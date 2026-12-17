@@ -18,7 +18,7 @@ export function StartExamButton({
   ...buttonProps
 }: ButtonProps & {
   mode: ExamMode;
-  moduleId?: number;
+  moduleId?: number | undefined;
   difficulty?: Difficulty;
   questionCount?: number;
   timeLimitSeconds?: number;
@@ -40,15 +40,17 @@ export function StartExamButton({
     <Button
       {...buttonProps}
       disabled={mutation.isPending || buttonProps.disabled}
-      onClick={() => mutation.mutate({
-        data: {
-          mode,
-          ...(moduleId === undefined ? {} : { moduleId }),
-          ...(difficulty === undefined ? {} : { difficulty }),
-          ...(questionCount === undefined ? {} : { questionCount }),
-          ...(timeLimitSeconds === undefined ? {} : { timeLimitSeconds }),
-        },
-      })}
+      onClick={() =>
+        mutation.mutate({
+          data: {
+            mode,
+            ...(moduleId === undefined ? {} : { moduleId }),
+            ...(difficulty === undefined ? {} : { difficulty }),
+            ...(questionCount === undefined ? {} : { questionCount }),
+            ...(timeLimitSeconds === undefined ? {} : { timeLimitSeconds }),
+          },
+        })
+      }
     >
       {mutation.isPending ? <LoaderCircle className="animate-spin" /> : showIcon ? <Play /> : null}
       {mutation.isPending ? "Preparing…" : children}
