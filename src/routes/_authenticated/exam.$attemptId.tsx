@@ -66,7 +66,7 @@ function ExamRoom() {
   }, [remaining, deadline, attempt.status, attemptId, submitMutation]);
 
   const saveMutation = useMutation({
-    mutationFn: saveAnswer,
+    mutationFn: (variables: { data: { attemptId: string; questionId: string; answers: number[] } }) => saveAnswer(variables),
     onSuccess: (result, variables) => {
       const { questionId, answers } = variables.data;
       setQuestions((items) => items.map((question) => question.id === questionId ? {
@@ -76,8 +76,8 @@ function ExamRoom() {
     },
     onError: (error) => toast.error(error.message),
   });
-  const flagMutation = useMutation({ mutationFn: flagQuestion, onSuccess: (result, variables) => setQuestions((items) => items.map((question) => question.id === variables.data.questionId ? { ...question, flagged: result.flagged } : question)), onError: (error) => toast.error(error.message) });
-  const bookmarkMutation = useMutation({ mutationFn: bookmarkQuestion, onSuccess: (result, variables) => { setQuestions((items) => items.map((question) => question.id === variables.data.questionId ? { ...question, bookmarked: result.bookmarked } : question)); void queryClient.invalidateQueries({ queryKey: ["bookmarks"] }); }, onError: (error) => toast.error(error.message) });
+  const flagMutation = useMutation({ mutationFn: (variables: { data: { attemptId: string; questionId: string } }) => flagQuestion(variables), onSuccess: (result, variables) => setQuestions((items) => items.map((question) => question.id === variables.data.questionId ? { ...question, flagged: result.flagged } : question)), onError: (error) => toast.error(error.message) });
+  const bookmarkMutation = useMutation({ mutationFn: (variables: { data: { questionId: string } }) => bookmarkQuestion(variables), onSuccess: (result, variables) => { setQuestions((items) => items.map((question) => question.id === variables.data.questionId ? { ...question, bookmarked: result.bookmarked } : question)); void queryClient.invalidateQueries({ queryKey: ["bookmarks"] }); }, onError: (error) => toast.error(error.message) });
 
   if (!current) return <div className="rounded-2xl border bg-card p-8">This exam has no available questions.</div>;
   const module = getModule(current.moduleId);

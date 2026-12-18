@@ -20,7 +20,13 @@ export const startExam = createServerFn({ method: "POST" })
   .inputValidator((data) => startInputSchema.parse(data))
   .handler(async ({ data, context }) => {
     const { startExamForUser } = await import("./exam.server");
-    return startExamForUser(context.userId, data);
+    return startExamForUser(context.userId, {
+      mode: data.mode,
+      ...(data.moduleId === undefined ? {} : { moduleId: data.moduleId }),
+      ...(data.difficulty === undefined ? {} : { difficulty: data.difficulty }),
+      ...(data.questionCount === undefined ? {} : { questionCount: data.questionCount }),
+      ...(data.timeLimitSeconds === undefined ? {} : { timeLimitSeconds: data.timeLimitSeconds }),
+    });
   });
 
 export const getExam = createServerFn({ method: "GET" })
